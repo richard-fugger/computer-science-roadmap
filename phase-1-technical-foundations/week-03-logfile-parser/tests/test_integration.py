@@ -4,7 +4,7 @@ from src.pipeline import iter_parsed_lines
 
 
 def test_lines_can_be_read_and_parsed(tmp_path):
-    file_path = tmp_path / "log.json"
+    file_path = tmp_path / "test.log"
     file_path.write_text("2026-08-15 10:21:31 INFO [api] Request started\n"
                          "invalid line\n"
                          "2026-08-15 10:21:34 WARNING [db] Connection slow")
