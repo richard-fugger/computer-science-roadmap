@@ -22,8 +22,13 @@ def print_report(report: LogReport, top: int) -> None:
                 print(f"{component}: {count}")
             print("--------------------------")
         if report.error_messages:
-            message_list = report.error_messages.most_common(1)
-            print(f"Most frequent error message: {message_list[0][0]} ({message_list[0][1]})")
+            message_list = report.error_messages.most_common(top)
+            print(f"Most frequent error messages ({top}):")
+            for x in range(len(message_list)):
+                if x < top:
+                    print(f"\t{x + 1}. {message_list[x][0]} ({message_list[x][1]})")
+                else:
+                    break
             print("--------------------------")
         if report.first_error is not None and report.last_error is not None:
             print(f"First error: {report.first_error}")
