@@ -17,7 +17,6 @@ def test_parse_args_custom_values():
     assert args.top == 3
     assert args.log_level == "CRITICAL"
 
-
 def test_invalid_top():
     with pytest.raises(SystemExit) as error:
         parse_args(["example.log", "--top", "A"])

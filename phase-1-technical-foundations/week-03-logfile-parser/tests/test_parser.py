@@ -27,7 +27,6 @@ def test_valid_error_line_returns_correct_attributes():
     # assert
     assert str(entry.timestamp) == timestamp_str and entry.level == level and entry.component == component and entry.message == message
 
-
 @pytest.mark.parametrize(
         "value",
         ["NOT DEFINED", "", " ", "Error"]
@@ -90,7 +89,7 @@ def test_invalid_timestamp_format_returns_none(value):
 
 @pytest.mark.parametrize(
         "value",
-        ["206-02-30 10:21:33", "2026-08-15 25:21:33", "2026-28-15 25:21:33", "2026-08-15 25:61:33"]
+        ["206-02-30 10:21:33", "2026-08-15 25:21:33", "2026-28-15 10:21:33", "2026-08-15 25:61:33"]
 )
 def test_invalid_timestamp_range_returns_none(value):
     level = "WARNING"
