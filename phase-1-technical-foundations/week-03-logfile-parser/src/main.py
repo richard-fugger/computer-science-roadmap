@@ -1,7 +1,6 @@
 import argparse
 import logging
 from collections import Counter
-from datetime import datetime
 from pathlib import Path
 
 from src.models import LogReport
@@ -12,9 +11,9 @@ logger = logging.getLogger(__name__)
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("file")
-    parser.add_argument("--top", type=int, default=5)
-    parser.add_argument("--log-level", choices=["DEBUG", "INFO", "WARNING", "CRITICAL", "ERROR"], default="WARNING")
+    parser.add_argument("file", help="File path of the file to be analyzed")
+    parser.add_argument("--top", type=int, default=5, help="Determines the number of the most frequent error messages displayed")
+    parser.add_argument("--log-level", choices=["DEBUG", "INFO", "WARNING", "CRITICAL", "ERROR"], default="WARNING", help="Determines the log level at which logs should be captured")
     return parser.parse_args(argv)
 
 def is_valid_log_file_path(path: Path) -> tuple[bool, str | None]:
