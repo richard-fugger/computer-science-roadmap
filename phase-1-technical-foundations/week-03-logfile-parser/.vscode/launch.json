@@ -5,13 +5,25 @@
             "name": "Debug Log Generator",
             "type": "debugpy",
             "request": "launch",
-            "program": "${file}",
+            "program": "${workspaceFolder}/exercises/day_06_generate_logs.py",
+            "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "samples",
                 "--log-lines",
                 "100"
             ]
+        },
+        {
+            "name": "Debug Access Log Summary",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "access_log_summary.main",
+            "cwd": "${workspaceFolder}/exercises",
+            "args": [
+                "access_log_summary/sample.log"
+            ],
+            "console": "integratedTerminal"
         }
     ]
 }
